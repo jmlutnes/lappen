@@ -1,0 +1,19 @@
+name: Bygg APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.7"
+      - run: unzip -o 'lapp-android*.zip' && gradle -p Lapp assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lapp-apk
+          path: Lapp/app/build/outputs/apk/debug/app-debug.apk
